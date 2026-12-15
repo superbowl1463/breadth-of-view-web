@@ -1,0 +1,93 @@
+---
+interface Props {
+  url: string;
+  title: string;
+  author?: string;
+}
+
+const { url, title, author } = Astro.props;
+
+function extractYouTubeId(input: string): string | null {
+  try {
+    const parsed = new URL(input);
+    if (parsed.hostname.includes('youtu.be')) {
+      return parsed.pathname.slice(1) || null;
+    }
+    if (parsed.searchParams.has('v')) {
+      return parsed.searchParams.get('v');
+    }
+    const parts = parsed.pathname.split('/').filter(Boolean);
+    const embedIndex = parts.indexOf('embed');
+    if (embedIndex !== -1 && parts[embedIndex + 1]) {
+      return parts[embedIndex + 1];
+    }
+    return null;
+  } catch {
+    return null;
+  }
+}
+
+const videoId = extractYouTubeId(url);
+const embedUrl = videoId ? `https://www.youtube-nocookie.com/embed/${videoId}` : null;
+---
+
+<figure class="yt-figure">
+  {embedUrl ? (
+    <div class="yt-frame">
+      <iframe
+        src={embedUrl}
+        title={title}
+        loading="lazy"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        referrerpolicy="strict-origin-when-cross-origin"
+        allowfullscreen
+      ></iframe>
+    </div>
+  ) : null}
+  <figcaption class="yt-caption">
+    <span>
+      <strong>{title}</strong>{author ? ` by ${author}` : ''}
+    </span>
+    <a href={url} target="_blank" rel="noopener noreferrer">
+      Watch on YouTube
+    </a>
+  </figcaption>
+</figure>
+
+<style>
+  .yt-figure {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin: 0;
+  }
+
+  .yt-frame {
+    position: relative;
+    inline-size: 100%;
+    aspect-ratio: 16 / 9;
+    background-color: #0b161b;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    border: 1px solid var(--color-border);
+    box-shadow: var(--shadow-md);
+  }
+
+  .yt-frame iframe {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    border: 0;
+  }
+
+  .yt-caption {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem 1rem;
+    font-size: 0.94rem;
+    color: var(--color-ink-muted);
+  }
+</style>

@@ -1,0 +1,52 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import YouTubeEmbed from '../../components/YouTubeEmbed.astro';
+import pages from '../../data/pages.json';
+
+const posts = (await getCollection('news')).sort((a, b) => b.data.date.localeCompare(a.data.date));
+---
+
+<BaseLayout title={pages.news.seoTitle} description={pages.news.seoDescription}>
+  <section class="page-hero">
+    <div class="container stack stack--sm">
+      <p class="eyebrow">{pages.news.eyebrow}</p>
+      <h1>{pages.news.heading}</h1>
+      <p class="lead">{pages.news.intro}</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container stack stack--lg">
+      {posts.map((post) => (
+        <article class="card grid-2 news-card">
+          <div class="stack stack--sm">
+            <div class="btn-group">
+              <span class="badge badge--sage">{post.data.category}</span>
+              <span class="muted">{post.data.date} &bull; By {post.data.author}</span>
+            </div>
+            <h2><a href={`/news/${post.id}`}>{post.data.title}</a></h2>
+            <p>{post.data.summary}</p>
+            <div class="btn-group">
+              <a class="btn btn--outline" href={`/news/${post.id}`}>Read Article</a>
+            </div>
+          </div>
+
+          {post.data.youtubeUrl && (
+            <YouTubeEmbed
+              url={post.data.youtubeUrl}
+              title={post.data.youtubeTitle || post.data.title}
+              author={post.data.youtubeAuthor}
+            />
+          )}
+        </article>
+      ))}
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .news-card {
+    align-items: center;
+  }
+</style>

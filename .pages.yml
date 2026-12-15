@@ -1,0 +1,766 @@
+settings:
+  content:
+    merge: true
+
+media:
+  - name: images
+    label: Images
+    input: public/media/images
+    output: /media/images
+    categories:
+      - image
+  - name: videos
+    label: Videos
+    input: public/media/videos
+    output: /media/videos
+    categories:
+      - video
+
+content:
+  - name: programs
+    label: Programs
+    type: collection
+    path: src/content/programs
+    filename: "{primary}.md"
+    subfolders: false
+    view:
+      primary: title
+      fields:
+        - title
+        - order
+        - featured
+    fields:
+      - name: title
+        label: Program Title
+        type: string
+        required: true
+      - name: order
+        label: Display Order
+        type: number
+        required: true
+      - name: tagline
+        label: Tagline
+        type: string
+        required: true
+      - name: audience
+        label: Who It Serves
+        type: text
+        required: true
+      - name: schedule
+        label: Schedule
+        type: string
+      - name: howItWorks
+        label: How It Works
+        type: text
+        required: true
+      - name: outcomes
+        label: Youth Outcomes
+        type: string
+        list: true
+        required: true
+      - name: howToParticipate
+        label: How to Participate or Volunteer
+        type: text
+        required: true
+      - name: featured
+        label: Feature on Home Page
+        type: boolean
+        default: true
+      - name: video
+        label: Program Video (MP4)
+        type: file
+        options:
+          media: videos
+      - name: videoPoster
+        label: Video Poster Image
+        type: image
+        options:
+          media: images
+      - name: videoWidth
+        label: Video Width (px)
+        type: number
+      - name: videoHeight
+        label: Video Height (px)
+        type: number
+      - name: videoOrientation
+        label: Video Orientation
+        type: select
+        options:
+          values:
+            - portrait
+            - landscape
+      - name: videoCredit
+        label: Video Credit
+        type: string
+      - name: videoTranscriptSummary
+        label: Video Description (Accessibility)
+        type: text
+      - name: image
+        label: Program Photo (Optional)
+        type: image
+        options:
+          media: images
+      - name: imageAlt
+        label: Photo Alt Text
+        type: string
+      - name: body
+        label: Full Program Description
+        type: rich-text
+
+  - name: events
+    label: Events
+    type: collection
+    path: src/content/events
+    filename: "{primary}.md"
+    subfolders: false
+    view:
+      primary: title
+      fields:
+        - title
+        - displayDate
+        - status
+        - featured
+    fields:
+      - name: title
+        label: Event Title
+        type: string
+        required: true
+      - name: date
+        label: Sort Date (YYYY-MM-DD)
+        type: string
+        pattern: "^\\d{4}-\\d{2}-\\d{2}$"
+        required: true
+      - name: displayDate
+        label: Display Date
+        type: string
+        required: true
+      - name: status
+        label: Event Status
+        type: select
+        required: true
+        options:
+          values:
+            - upcoming
+            - past
+      - name: featured
+        label: Featured Event
+        type: boolean
+        default: false
+      - name: location
+        label: Location
+        type: string
+        required: true
+      - name: partner
+        label: Community Partner
+        type: string
+      - name: impactSummary
+        label: Impact Summary
+        type: text
+      - name: volunteerInfo
+        label: Volunteer & Sponsor Info
+        type: text
+      - name: video
+        label: Event Video (MP4)
+        type: file
+        options:
+          media: videos
+      - name: videoPoster
+        label: Video Poster Image
+        type: image
+        options:
+          media: images
+      - name: videoWidth
+        label: Video Width (px)
+        type: number
+      - name: videoHeight
+        label: Video Height (px)
+        type: number
+      - name: videoOrientation
+        label: Video Orientation
+        type: select
+        options:
+          values:
+            - portrait
+            - landscape
+      - name: videoCredit
+        label: Video Credit
+        type: string
+      - name: videoTranscriptSummary
+        label: Video Description (Accessibility)
+        type: text
+      - name: image
+        label: Event Photo (Optional)
+        type: image
+        options:
+          media: images
+      - name: imageAlt
+        label: Photo Alt Text
+        type: string
+      - name: body
+        label: Event Details
+        type: rich-text
+
+  - name: values
+    label: Values
+    type: collection
+    path: src/content/values
+    filename: "{primary}.md"
+    subfolders: false
+    view:
+      primary: title
+      fields:
+        - title
+        - order
+        - statement
+    fields:
+      - name: title
+        label: Value Name
+        type: string
+        required: true
+      - name: order
+        label: Display Order
+        type: number
+        required: true
+      - name: statement
+        label: Official Value Statement
+        type: text
+        required: true
+      - name: video
+        label: Value Video (MP4)
+        type: file
+        options:
+          media: videos
+      - name: videoPoster
+        label: Video Poster Image
+        type: image
+        options:
+          media: images
+      - name: videoWidth
+        label: Video Width (px)
+        type: number
+      - name: videoHeight
+        label: Video Height (px)
+        type: number
+      - name: videoOrientation
+        label: Video Orientation
+        type: select
+        options:
+          values:
+            - landscape
+            - portrait
+      - name: videoCredit
+        label: Video Credit
+        type: string
+      - name: videoTranscriptSummary
+        label: Video Description (Accessibility)
+        type: text
+      - name: image
+        label: Value Image (Optional)
+        type: image
+        options:
+          media: images
+      - name: imageAlt
+        label: Image Alt Text
+        type: string
+      - name: body
+        label: Reflection Copy
+        type: rich-text
+
+  - name: news
+    label: Recent News
+    type: collection
+    path: src/content/news
+    filename: "{year}-{month}-{day}-{primary}.md"
+    subfolders: false
+    view:
+      primary: title
+      fields:
+        - title
+        - date
+        - author
+    fields:
+      - name: title
+        label: Post Title
+        type: string
+        required: true
+      - name: date
+        label: Publish Date (YYYY-MM-DD)
+        type: string
+        pattern: "^\\d{4}-\\d{2}-\\d{2}$"
+        required: true
+      - name: author
+        label: Author
+        type: string
+        required: true
+      - name: category
+        label: Category
+        type: string
+        required: true
+      - name: summary
+        label: Short Summary
+        type: text
+        required: true
+      - name: youtubeUrl
+        label: YouTube Video URL (Optional)
+        type: string
+      - name: youtubeTitle
+        label: YouTube Video Title
+        type: string
+      - name: youtubeAuthor
+        label: YouTube Creator / Channel
+        type: string
+      - name: image
+        label: Cover Image (Optional)
+        type: image
+        options:
+          media: images
+      - name: imageAlt
+        label: Cover Image Alt Text
+        type: string
+      - name: featured
+        label: Feature on Home Page
+        type: boolean
+        default: false
+      - name: body
+        label: Article Body
+        type: rich-text
+
+  - name: site_settings
+    label: Site Settings & Contact Info
+    type: file
+    path: src/data/site.json
+    operations: false
+    fields:
+      - name: organizationName
+        label: Organization Name
+        type: string
+        required: true
+      - name: shortName
+        label: Short Name
+        type: string
+        required: true
+      - name: domain
+        label: Custom Domain
+        type: string
+        required: true
+      - name: nonprofitStatus
+        label: Nonprofit Status
+        type: string
+        required: true
+      - name: location
+        label: Location
+        type: string
+        required: true
+      - name: president
+        label: President
+        type: string
+        required: true
+      - name: tagline
+        label: Organization Tagline
+        type: text
+        required: true
+      - name: ein
+        label: IRS EIN
+        type: string
+        required: true
+      - name: contactEmail
+        label: Contact Email
+        type: string
+        required: true
+      - name: phone
+        label: Contact Phone
+        type: string
+        required: true
+      - name: mailingAddress
+        label: Mailing Address
+        type: text
+        required: true
+      - name: social
+        label: Social Media Links
+        type: object
+        fields:
+          - name: instagramHandle
+            label: Instagram Handle
+            type: string
+          - name: instagramUrl
+            label: Instagram URL
+            type: string
+          - name: facebookUrl
+            label: Facebook URL
+            type: string
+          - name: xUrl
+            label: X (Twitter) URL
+            type: string
+          - name: youtubeUrl
+            label: YouTube URL
+            type: string
+      - name: donations
+        label: Donations & Checkout Links
+        type: object
+        fields:
+          - name: headline
+            label: Donation Headline
+            type: string
+            required: true
+          - name: subheadline
+            label: Donation Subheadline
+            type: string
+            required: true
+          - name: paypalUrl
+            label: PayPal Donate / Checkout URL
+            type: string
+          - name: venmoUrl
+            label: Venmo Charity URL
+            type: string
+          - name: taxDeductibleNote
+            label: Tax-Deductible Note
+            type: text
+            required: true
+          - name: presetAmounts
+            label: Preset Amounts (USD)
+            type: number
+            list: true
+          - name: defaultCustomPlaceholder
+            label: Custom Amount Placeholder
+            type: string
+      - name: newsletter
+        label: Newsletter Settings
+        type: object
+        fields:
+          - name: heading
+            label: Heading
+            type: string
+            required: true
+          - name: description
+            label: Consent Description
+            type: text
+            required: true
+          - name: buttonLabel
+            label: Button Label
+            type: string
+            required: true
+          - name: mailchimpActionUrl
+            label: Mailchimp Form Action URL
+            type: string
+      - name: contactForm
+        label: Contact Form Settings
+        type: object
+        fields:
+          - name: endpointUrl
+            label: Form Endpoint URL (e.g. Formspree)
+            type: string
+          - name: responseTimeNote
+            label: Response Time Note
+            type: text
+
+  - name: home_page
+    label: Home Page Copy
+    type: file
+    path: src/data/home.json
+    operations: false
+    fields:
+      - name: hero
+        label: Hero Section
+        type: object
+        fields:
+          - name: eyebrow
+            label: Eyebrow
+            type: string
+          - name: headline
+            label: Headline
+            type: string
+          - name: lead
+            label: Lead Copy
+            type: text
+          - name: primaryCtaLabel
+            label: Primary Button Label
+            type: string
+          - name: primaryCtaHref
+            label: Primary Button Link
+            type: string
+          - name: secondaryCtaLabel
+            label: Secondary Button Label
+            type: string
+          - name: secondaryCtaHref
+            label: Secondary Button Link
+            type: string
+      - name: introduction
+        label: Introduction Section
+        type: object
+        fields:
+          - name: heading
+            label: Heading
+            type: string
+          - name: body
+            label: Body
+            type: text
+      - name: mission
+        label: Mission Statement
+        type: object
+        fields:
+          - name: heading
+            label: Heading
+            type: string
+          - name: body
+            label: Statement
+            type: text
+      - name: vision
+        label: Vision Statement
+        type: object
+        fields:
+          - name: heading
+            label: Heading
+            type: string
+          - name: body
+            label: Statement
+            type: text
+      - name: impact
+        label: Youth Impact Stats
+        type: object
+        fields:
+          - name: heading
+            label: Heading
+            type: string
+          - name: subtitle
+            label: Subtitle
+            type: text
+          - name: stats
+            label: Impact Numbers
+            type: object
+            list: true
+            fields:
+              - name: value
+                label: Stat Value
+                type: string
+              - name: label
+                label: Stat Description
+                type: text
+      - name: featuredPrograms
+        label: Programs Preview Section
+        type: object
+        fields:
+          - name: heading
+            label: Heading
+            type: string
+          - name: subtitle
+            label: Subtitle
+            type: text
+          - name: ctaLabel
+            label: Button Label
+            type: string
+      - name: eventsHighlight
+        label: Events Highlight Banner
+        type: object
+        fields:
+          - name: eyebrow
+            label: Eyebrow
+            type: string
+          - name: heading
+            label: Heading
+            type: string
+          - name: body
+            label: Body
+            type: text
+          - name: ctaLabel
+            label: Button Label
+            type: string
+      - name: valuesPreview
+        label: Values Preview Section
+        type: object
+        fields:
+          - name: heading
+            label: Heading
+            type: string
+          - name: subtitle
+            label: Subtitle
+            type: text
+          - name: ctaLabel
+            label: Button Label
+            type: string
+      - name: recentNews
+        label: Recent News Section
+        type: object
+        fields:
+          - name: heading
+            label: Heading
+            type: string
+          - name: subtitle
+            label: Subtitle
+            type: text
+          - name: ctaLabel
+            label: Button Label
+            type: string
+
+  - name: page_headers
+    label: Page Headers & Copy
+    type: file
+    path: src/data/pages.json
+    operations: false
+    fields:
+      - name: programs
+        label: Programs Page
+        type: object
+        fields:
+          - name: seoTitle
+            label: SEO Title
+            type: string
+          - name: seoDescription
+            label: SEO Description
+            type: text
+          - name: eyebrow
+            label: Eyebrow
+            type: string
+          - name: heading
+            label: Heading
+            type: string
+          - name: intro
+            label: Intro
+            type: text
+      - name: events
+        label: Events Page
+        type: object
+        fields:
+          - name: seoTitle
+            label: SEO Title
+            type: string
+          - name: seoDescription
+            label: SEO Description
+            type: text
+          - name: eyebrow
+            label: Eyebrow
+            type: string
+          - name: heading
+            label: Heading
+            type: string
+          - name: intro
+            label: Intro
+            type: text
+      - name: fundraising
+        label: Fundraising Page
+        type: object
+        fields:
+          - name: seoTitle
+            label: SEO Title
+            type: string
+          - name: seoDescription
+            label: SEO Description
+            type: text
+          - name: eyebrow
+            label: Eyebrow
+            type: string
+          - name: heading
+            label: Heading
+            type: string
+          - name: intro
+            label: Intro
+            type: text
+          - name: impactHeading
+            label: Impact Section Heading
+            type: string
+          - name: impactTiers
+            label: Impact Tiers
+            type: object
+            list: true
+            fields:
+              - name: amount
+                label: Amount
+                type: string
+              - name: title
+                label: Title
+                type: string
+              - name: description
+                label: Description
+                type: text
+          - name: sponsorshipHeading
+            label: Sponsorship Heading
+            type: string
+          - name: sponsorshipBody
+            label: Sponsorship Body
+            type: text
+      - name: values
+        label: Values Page
+        type: object
+        fields:
+          - name: seoTitle
+            label: SEO Title
+            type: string
+          - name: seoDescription
+            label: SEO Description
+            type: text
+          - name: eyebrow
+            label: Eyebrow
+            type: string
+          - name: heading
+            label: Heading
+            type: string
+          - name: intro
+            label: Intro
+            type: text
+      - name: contact
+        label: Contact Page
+        type: object
+        fields:
+          - name: seoTitle
+            label: SEO Title
+            type: string
+          - name: seoDescription
+            label: SEO Description
+            type: text
+          - name: eyebrow
+            label: Eyebrow
+            type: string
+          - name: heading
+            label: Heading
+            type: string
+          - name: intro
+            label: Intro
+            type: text
+          - name: volunteerHeading
+            label: Volunteer Guidance Heading
+            type: string
+          - name: volunteerItems
+            label: Volunteer Opportunities
+            type: string
+            list: true
+      - name: news
+        label: News Page
+        type: object
+        fields:
+          - name: seoTitle
+            label: SEO Title
+            type: string
+          - name: seoDescription
+            label: SEO Description
+            type: text
+          - name: eyebrow
+            label: Eyebrow
+            type: string
+          - name: heading
+            label: Heading
+            type: string
+          - name: intro
+            label: Intro
+            type: text
+
+  - name: privacy_policy
+    label: Privacy Policy
+    type: file
+    path: src/content/legal/privacy.md
+    operations: false
+    fields:
+      - name: title
+        label: Page Title
+        type: string
+        required: true
+      - name: lastUpdated
+        label: Last Updated (YYYY-MM-DD)
+        type: string
+        pattern: "^\\d{4}-\\d{2}-\\d{2}$"
+        required: true
+      - name: summary
+        label: Summary
+        type: text
+        required: true
+      - name: body
+        label: Policy Text
+        type: rich-text

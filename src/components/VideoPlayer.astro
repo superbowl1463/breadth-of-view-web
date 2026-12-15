@@ -1,0 +1,106 @@
+---
+interface Props {
+  src: string;
+  poster?: string;
+  width?: number;
+  height?: number;
+  orientation?: 'portrait' | 'landscape';
+  title: string;
+  credit?: string;
+  transcriptSummary?: string;
+}
+
+const {
+  src,
+  poster,
+  width = 1280,
+  height = 720,
+  orientation = 'landscape',
+  title,
+  credit,
+  transcriptSummary,
+} = Astro.props;
+---
+
+<figure class="video-figure" data-orientation={orientation}>
+  <div class="video-frame">
+    <video
+      controls
+      playsinline
+      preload="metadata"
+      width={width}
+      height={height}
+      poster={poster}
+      aria-label={title}
+    >
+      <source src={src} type="video/mp4" />
+      <p>
+        Your browser does not support HTML5 video playback. You can
+        <a href={src} download>download the MP4 video</a> instead.
+      </p>
+    </video>
+  </div>
+  {(credit || transcriptSummary) && (
+    <figcaption class="video-caption">
+      {credit && <p class="video-credit">{credit}</p>}
+      {transcriptSummary && (
+        <details class="video-details">
+          <summary>Video description</summary>
+          <p>{transcriptSummary}</p>
+        </details>
+      )}
+    </figcaption>
+  )}
+</figure>
+
+<style>
+  .video-figure {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin: 0;
+  }
+
+  .video-figure[data-orientation='portrait'] {
+    max-inline-size: 22rem;
+    margin-inline: auto;
+  }
+
+  .video-frame {
+    background-color: #0b161b;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    border: 1px solid var(--color-border);
+    box-shadow: var(--shadow-md);
+  }
+
+  .video-frame video {
+    display: block;
+    inline-size: 100%;
+    block-size: auto;
+    max-block-size: 75dvh;
+    object-fit: contain;
+  }
+
+  .video-caption {
+    font-size: 0.92rem;
+    color: var(--color-ink-muted);
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  .video-credit {
+    font-weight: 600;
+  }
+
+  .video-details summary {
+    cursor: pointer;
+    font-weight: 600;
+    color: var(--color-primary);
+  }
+
+  .video-details p {
+    margin-block-start: 0.4rem;
+  }
+</style>

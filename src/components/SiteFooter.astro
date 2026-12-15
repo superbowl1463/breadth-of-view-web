@@ -1,0 +1,163 @@
+---
+import site from '../data/site.json';
+
+const year = new Date().getFullYear();
+
+const socialLinks = [
+  { label: `Instagram (${site.social.instagramHandle})`, url: site.social.instagramUrl },
+  { label: 'YouTube', url: site.social.youtubeUrl },
+  { label: 'Facebook', url: site.social.facebookUrl },
+  { label: 'X (Twitter)', url: site.social.xUrl },
+].filter((item) => Boolean(item.url && item.url.trim().length > 0));
+---
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <section class="stack stack--sm" aria-label="Organization identity">
+      <h2 class="footer-heading">{site.organizationName}</h2>
+      <p class="footer-badge">{site.nonprofitStatus}</p>
+      <p>{site.tagline}</p>
+      <dl class="footer-meta">
+        <div>
+          <dt>Location</dt>
+          <dd>{site.location}</dd>
+        </div>
+        <div>
+          <dt>EIN</dt>
+          <dd>{site.ein}</dd>
+        </div>
+        <div>
+          <dt>Email</dt>
+          <dd><a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a></dd>
+        </div>
+        <div>
+          <dt>Phone</dt>
+          <dd>{site.phone}</dd>
+        </div>
+        <div>
+          <dt>Mailing Address</dt>
+          <dd>{site.mailingAddress}</dd>
+        </div>
+      </dl>
+    </section>
+
+    <nav class="stack stack--sm" aria-label="Footer navigation">
+      <h2 class="footer-heading">Explore</h2>
+      <ul class="footer-list">
+        <li><a href="/">Home</a></li>
+        <li><a href="/programs">Programs</a></li>
+        <li><a href="/events">Events</a></li>
+        <li><a href="/values">Values</a></li>
+        <li><a href="/fundraising">Fundraising &amp; Donations</a></li>
+        <li><a href="/news">Recent News</a></li>
+        <li><a href="/contact">Contact Us</a></li>
+        <li><a href="/privacy">Privacy Policy</a></li>
+      </ul>
+    </nav>
+
+    <section class="stack stack--sm" aria-label="Community and support">
+      <h2 class="footer-heading">Connect &amp; Support</h2>
+      <p>Follow our Indianapolis youth programming and annual community outreach:</p>
+      <ul class="footer-list">
+        {socialLinks.map((item) => (
+          <li>
+            <a href={item.url} target="_blank" rel="noopener noreferrer">
+              {item.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+      <div class="footer-cta">
+        <a class="btn btn--primary" href="/fundraising">Make a Difference</a>
+      </div>
+    </section>
+  </div>
+
+  <div class="container footer-bottom">
+    <p>&copy; {year} {site.organizationName}. All rights reserved. {site.nonprofitStatus} &bull; {site.location}.</p>
+    <p><a href="/privacy">Privacy Policy</a></p>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    background-color: var(--color-primary-dark);
+    color: #eef5f7;
+    padding-block-start: clamp(2.75rem, 5vw, 4rem);
+    padding-block-end: 2rem;
+    border-block-start: 4px solid var(--color-accent);
+  }
+
+  .site-footer a {
+    color: #ffffff;
+  }
+
+  .site-footer a:hover {
+    color: var(--color-accent-soft);
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+    gap: 2.25rem;
+    padding-block-end: 2.25rem;
+    border-block-end: 1px solid rgb(255 255 255 / 0.16);
+  }
+
+  .footer-heading {
+    color: #ffffff;
+    font-size: 1.2rem;
+  }
+
+  .footer-badge {
+    display: inline-block;
+    align-self: flex-start;
+    padding: 0.2rem 0.65rem;
+    border-radius: var(--radius-pill);
+    background-color: rgb(254 243 199 / 0.16);
+    color: var(--color-accent-soft);
+    font-size: 0.85rem;
+    font-weight: 700;
+  }
+
+  .footer-meta {
+    display: grid;
+    gap: 0.45rem;
+    font-size: 0.94rem;
+    margin-block-start: 0.5rem;
+  }
+
+  .footer-meta div {
+    display: grid;
+    grid-template-columns: 7.5rem 1fr;
+    gap: 0.5rem;
+  }
+
+  .footer-meta dt {
+    font-weight: 700;
+    color: var(--color-accent-soft);
+  }
+
+  .footer-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+  }
+
+  .footer-cta {
+    margin-block-start: 0.75rem;
+  }
+
+  .footer-bottom {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.75rem 1.5rem;
+    padding-block-start: 1.5rem;
+    font-size: 0.9rem;
+    color: rgb(238 245 247 / 0.85);
+  }
+</style>

@@ -1,0 +1,27 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Page Not Found" description="The page you requested could not be found.">
+  <section class="page-hero">
+    <div class="container stack stack--sm">
+      <p class="eyebrow">404</p>
+      <h1>Page Not Found</h1>
+      <p class="lead">The page you are looking for may have moved or does not exist.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="card stack">
+        <h2>Where would you like to go next?</h2>
+        <div class="btn-group">
+          <a class="btn btn--primary" href="/">Return Home</a>
+          <a class="btn btn--outline" href="/programs">Explore Programs</a>
+          <a class="btn btn--outline" href="/events">View Events</a>
+          <a class="btn btn--outline" href="/contact">Contact Us</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

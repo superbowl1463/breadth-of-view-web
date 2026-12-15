@@ -1,0 +1,72 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import DonationWidget from '../components/DonationWidget.astro';
+import NewsletterForm from '../components/NewsletterForm.astro';
+import pages from '../data/pages.json';
+---
+
+<BaseLayout title={pages.fundraising.seoTitle} description={pages.fundraising.seoDescription}>
+  <section class="page-hero">
+    <div class="container stack stack--sm">
+      <p class="eyebrow">{pages.fundraising.eyebrow}</p>
+      <h1>{pages.fundraising.heading}</h1>
+      <p class="lead">{pages.fundraising.intro}</p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="impact-giving-heading">
+    <div class="container stack stack--lg">
+      <div class="stack stack--sm">
+        <h2 id="impact-giving-heading">{pages.fundraising.impactHeading}</h2>
+      </div>
+
+      <div class="grid-4">
+        {pages.fundraising.impactTiers.map((tier) => (
+          <article class="card stack stack--sm">
+            <span class="badge badge--accent">{tier.amount}</span>
+            <h3>{tier.title}</h3>
+            <p>{tier.description}</p>
+          </article>
+        ))}
+      </div>
+
+      <div class="grid-2 fundraising-main">
+        <DonationWidget />
+
+        <aside class="card card--tinted stack">
+          <h2>{pages.fundraising.sponsorshipHeading}</h2>
+          <p>{pages.fundraising.sponsorshipBody}</p>
+          <ul class="sponsorship-list">
+            <li>Youth workshop &amp; Story Time supply sponsorships</li>
+            <li>Cardio Games &amp; mentorship equipment underwriting</li>
+            <li>Community Garden soil, seeds, and raised-bed partners</li>
+            <li>Annual Thanksgiving Event meal &amp; volunteer sponsorships</li>
+          </ul>
+          <div class="btn-group">
+            <a class="btn btn--outline" href="/contact">Discuss a Sponsorship</a>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt" aria-label="Newsletter signup">
+    <div class="container">
+      <NewsletterForm />
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .fundraising-main {
+    align-items: start;
+  }
+
+  .sponsorship-list {
+    margin: 0;
+    padding-inline-start: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+</style>

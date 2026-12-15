@@ -1,0 +1,313 @@
+---
+import site from '../data/site.json';
+
+const frequencies = [
+  { id: 'one-time', label: 'One-Time' },
+  { id: 'monthly', label: 'Monthly' },
+  { id: 'yearly', label: 'Yearly' },
+];
+
+const presets = site.donations.presetAmounts;
+const defaultAmount = 50;
+---
+
+<section
+  class="card donation-card"
+  aria-labelledby="donation-heading"
+  data-donation-widget
+  data-paypal-url={site.donations.paypalUrl}
+  data-venmo-url={site.donations.venmoUrl}
+  data-contact-email={site.contactEmail}
+>
+  <div class="stack stack--sm">
+    <h2 id="donation-heading">{site.donations.headline}</h2>
+    <p class="lead">{site.donations.subheadline}</p>
+  </div>
+
+  <div class="donation-controls stack">
+    <div>
+      <p id="frequency-label" class="control-label">Select donation frequency</p>
+      <div class="freq-tablist" role="tablist" aria-labelledby="frequency-label">
+        {frequencies.map((freq, index) => (
+          <button
+            type="button"
+            role="tab"
+            class="freq-tab"
+            id={`freq-${freq.id}`}
+            aria-selected={index === 0 ? 'true' : 'false'}
+            tabindex={index === 0 ? 0 : -1}
+            data-frequency={freq.label}
+          >
+            {freq.label}
+          </button>
+        ))}
+      </div>
+    </div>
+
+    <div>
+      <p id="amount-label" class="control-label">Choose an amount (USD)</p>
+      <div class="amount-grid" role="group" aria-labelledby="amount-label">
+        {presets.map((amount) => (
+          <button
+            type="button"
+            class="amount-btn"
+            aria-pressed={amount === defaultAmount ? 'true' : 'false'}
+            data-amount={amount}
+          >
+            ${amount}.00
+          </button>
+        ))}
+      </div>
+    </div>
+
+    <div class="field custom-amount-field">
+      <label for="custom-donation-amount">Or enter a custom amount (USD)</label>
+      <div class="currency-input">
+        <span aria-hidden="true">$</span>
+        <input
+          id="custom-donation-amount"
+          type="text"
+          inputmode="decimal"
+          placeholder={site.donations.defaultCustomPlaceholder}
+          value={String(defaultAmount)}
+          aria-describedby="donation-summary"
+          data-custom-amount
+        />
+      </div>
+    </div>
+
+    <p id="donation-summary" class="donation-summary" aria-live="polite">
+      Selected contribution: <strong>${defaultAmount.toFixed(2)} One-Time</strong>
+    </p>
+
+    <div class="btn-group">
+      <button type="button" class="btn btn--primary" data-pay-provider="PayPal">
+        Donate $<span data-btn-amount>{defaultAmount}</span> <span data-btn-freq>One-Time</span> via PayPal
+      </button>
+      <button type="button" class="btn btn--secondary" data-pay-provider="Venmo">
+        Donate $<span data-btn-amount>{defaultAmount}</span> <span data-btn-freq>One-Time</span> via Venmo
+      </button>
+    </div>
+
+    <div class="status-banner" role="status" aria-live="polite" hidden data-donation-status></div>
+
+    <p class="field-hint">{site.donations.taxDeductibleNote}</p>
+  </div>
+</section>
+
+<style>
+  .donation-card {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .control-label {
+    font-weight: 700;
+    margin-block-end: 0.5rem;
+    color: var(--color-ink);
+  }
+
+  .freq-tablist {
+    display: flex;
+    gap: 0.25rem;
+    border-block-end: 2px solid var(--color-border);
+    overflow-x: auto;
+  }
+
+  .freq-tab {
+    position: relative;
+    flex: 1 0 auto;
+    min-block-size: 46px;
+    padding-inline: 1rem;
+    border: 0;
+    background: transparent;
+    font-weight: 700;
+    color: var(--color-ink-muted);
+    cursor: pointer;
+  }
+
+  .freq-tab[aria-selected='true'] {
+    color: var(--color-primary-dark);
+  }
+
+  .freq-tab[aria-selected='true']::after {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    inset-block-end: -2px;
+    border-block-end: 4px solid var(--color-accent);
+  }
+
+  .amount-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(6.5rem, 1fr));
+    gap: 0.65rem;
+  }
+
+  .amount-btn {
+    min-block-size: 48px;
+    border: 2px solid var(--color-input-border);
+    border-radius: var(--radius-sm);
+    background-color: var(--color-surface);
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+  }
+
+  .amount-btn[aria-pressed='true'] {
+    background-color: var(--color-primary-tint);
+    border-color: var(--color-primary);
+    color: var(--color-primary-dark);
+    box-shadow: inset 0 0 0 1px var(--color-primary);
+  }
+
+  .custom-amount-field {
+    margin-block-end: 0;
+  }
+
+  .currency-input {
+    display: flex;
+    align-items: center;
+    border: 2px solid var(--color-input-border);
+    border-radius: var(--radius-sm);
+    background-color: var(--color-surface);
+    padding-inline-start: 0.85rem;
+    min-block-size: 48px;
+  }
+
+  .currency-input span {
+    font-weight: 700;
+    color: var(--color-ink-muted);
+  }
+
+  .currency-input input {
+    border: 0;
+    background: transparent;
+    inline-size: 100%;
+    padding: 0.65rem 0.75rem;
+    min-block-size: 44px;
+  }
+
+  .currency-input input:focus-visible {
+    outline: none;
+  }
+
+  .currency-input:focus-within {
+    outline: 3px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+
+  .donation-summary {
+    padding: 0.75rem 1rem;
+    border-radius: var(--radius-sm);
+    background-color: var(--color-surface-alt);
+    border: 1px solid var(--color-border);
+  }
+
+  @media (forced-colors: active) {
+    .freq-tab[aria-selected='true']::after {
+      border-block-end-color: Highlight;
+    }
+  }
+</style>
+
+<script>
+  const widget = document.querySelector('[data-donation-widget]');
+  if (widget instanceof HTMLElement) {
+    const tabs = Array.from(widget.querySelectorAll('[role="tab"]')) as HTMLButtonElement[];
+    const amountButtons = Array.from(widget.querySelectorAll('[data-amount]')) as HTMLButtonElement[];
+    const customInput = widget.querySelector('[data-custom-amount]') as HTMLInputElement | null;
+    const summary = widget.querySelector('#donation-summary');
+    const statusBanner = widget.querySelector('[data-donation-status]') as HTMLElement | null;
+    const providerButtons = Array.from(widget.querySelectorAll('[data-pay-provider]')) as HTMLButtonElement[];
+
+    let selectedFrequency = 'One-Time';
+    let selectedAmount = 50;
+
+    const updateDisplay = () => {
+      const cleanAmount = Number.isFinite(selectedAmount) && selectedAmount > 0 ? selectedAmount : 50;
+      const formatted = Number.isInteger(cleanAmount) ? String(cleanAmount) : cleanAmount.toFixed(2);
+      if (summary) {
+        summary.innerHTML = `Selected contribution: <strong>$${cleanAmount.toFixed(2)} ${selectedFrequency}</strong>`;
+      }
+      widget.querySelectorAll('[data-btn-amount]').forEach((el) => {
+        el.textContent = formatted;
+      });
+      widget.querySelectorAll('[data-btn-freq]').forEach((el) => {
+        el.textContent = selectedFrequency;
+      });
+    };
+
+    const selectTab = (targetTab: HTMLButtonElement) => {
+      tabs.forEach((tab) => {
+        const active = tab === targetTab;
+        tab.setAttribute('aria-selected', active ? 'true' : 'false');
+        tab.tabIndex = active ? 0 : -1;
+      });
+      selectedFrequency = targetTab.dataset.frequency || 'One-Time';
+      updateDisplay();
+    };
+
+    tabs.forEach((tab, index) => {
+      tab.addEventListener('click', () => selectTab(tab));
+      tab.addEventListener('keydown', (e) => {
+        let nextIndex: number | null = null;
+        if (e.key === 'ArrowRight') nextIndex = (index + 1) % tabs.length;
+        else if (e.key === 'ArrowLeft') nextIndex = (index - 1 + tabs.length) % tabs.length;
+        else if (e.key === 'Home') nextIndex = 0;
+        else if (e.key === 'End') nextIndex = tabs.length - 1;
+
+        if (nextIndex !== null) {
+          e.preventDefault();
+          tabs[nextIndex].focus();
+          selectTab(tabs[nextIndex]);
+        }
+      });
+    });
+
+    amountButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const val = Number(btn.dataset.amount);
+        selectedAmount = val;
+        amountButtons.forEach((b) => b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'));
+        if (customInput) customInput.value = String(val);
+        updateDisplay();
+      });
+    });
+
+    customInput?.addEventListener('input', () => {
+      const parsed = Number.parseFloat(customInput.value.replace(/[^0-9.]/g, ''));
+      if (Number.isFinite(parsed) && parsed > 0) {
+        selectedAmount = Math.round(parsed * 100) / 100;
+        amountButtons.forEach((b) => {
+          b.setAttribute('aria-pressed', Number(b.dataset.amount) === selectedAmount ? 'true' : 'false');
+        });
+        updateDisplay();
+      }
+    });
+
+    providerButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const provider = btn.dataset.payProvider || 'PayPal';
+        const rawUrl = provider === 'PayPal' ? widget.dataset.paypalUrl : widget.dataset.venmoUrl;
+        const email = widget.dataset.contactEmail || 'info@breadthofview.net';
+
+        if (rawUrl && rawUrl.trim().startsWith('https://')) {
+          const target = new URL(rawUrl.trim());
+          target.searchParams.set('amount', selectedAmount.toFixed(2));
+          window.open(target.toString(), '_blank', 'noopener,noreferrer');
+          return;
+        }
+
+        if (statusBanner) {
+          statusBanner.hidden = false;
+          statusBanner.dataset.tone = 'info';
+          statusBanner.innerHTML =
+            `Online ${provider} checkout for <strong>$${selectedAmount.toFixed(2)} (${selectedFrequency})</strong> is being finalized. ` +
+            `Please <a href="/contact">contact us</a> or email <a href="mailto:${email}">${email}</a> for immediate giving instructions.`;
+        }
+      });
+    });
+  }
+</script>

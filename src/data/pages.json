@@ -1,0 +1,76 @@
+{
+  "programs": {
+    "seoTitle": "Programs",
+    "seoDescription": "Explore Breadth of View Inc.'s youth arts, literacy, mentorship, and community garden wellness programs in Indianapolis.",
+    "eyebrow": "Youth & Community Programming",
+    "heading": "Programs",
+    "intro": "Our programs meet young people and families in Indianapolis where they are—combining creative storytelling, active mentorship, career readiness, and neighborhood wellness."
+  },
+  "events": {
+    "seoTitle": "Events",
+    "seoDescription": "Discover Breadth of View Inc.'s Annual Thanksgiving Event in Downtown Indianapolis, upcoming volunteer days, and community milestones.",
+    "eyebrow": "Community Gatherings & Outreach",
+    "heading": "Events",
+    "intro": "From our flagship Annual Thanksgiving Event in Downtown Indianapolis to seasonal garden workdays and youth showcases, our events unite neighbors, volunteers, and local partners."
+  },
+  "fundraising": {
+    "seoTitle": "Fundraising & Donations",
+    "seoDescription": "Support Breadth of View Inc., an Indianapolis 501(c)(3) youth arts and professional development nonprofit. Make a one-time, monthly, or yearly contribution.",
+    "eyebrow": "Support Indianapolis Youth",
+    "heading": "Fundraising & Donations",
+    "intro": "Every contribution directly sustains free workshops, mentorship sessions, community garden resources, and annual outreach meals for Indianapolis youth and families.",
+    "impactHeading": "How Your Contribution Supports Our Mission",
+    "impactTiers": [
+      {
+        "amount": "$5",
+        "title": "Art & Literacy Supplies",
+        "description": "Provides sketchbooks, reading materials, and creative workshop supplies for a young participant."
+      },
+      {
+        "amount": "$15",
+        "title": "Story Time & Youth Kits",
+        "description": "Supports weekly Story Time Program materials and take-home learning resources."
+      },
+      {
+        "amount": "$50",
+        "title": "Mentorship & Cardio Games",
+        "description": "Helps fund active mentorship sessions, equipment, and career-readiness coaching."
+      },
+      {
+        "amount": "$100",
+        "title": "Community Meals & Garden Care",
+        "description": "Underwrites Thanksgiving outreach meals, garden beds, and neighborhood wellness workshops."
+      }
+    ],
+    "sponsorshipHeading": "Community Sponsorships & In-Kind Support",
+    "sponsorshipBody": "Local businesses, faith communities, and civic organizations can sponsor an entire youth workshop series, donate art or gardening supplies, or partner on our Annual Thanksgiving Event in Downtown Indianapolis."
+  },
+  "values": {
+    "seoTitle": "Values",
+    "seoDescription": "Love, Truth, Freedom, Justice, and Peace — the five foundational values guiding Breadth of View Inc. in Indianapolis.",
+    "eyebrow": "What Guides Us",
+    "heading": "Our Values",
+    "intro": "Breadth of View Inc. is grounded in five interconnected values—Love, Truth, Freedom, Justice, and Peace—expressed through youth mentorship, community advocacy, and original artistic productions."
+  },
+  "contact": {
+    "seoTitle": "Contact",
+    "seoDescription": "Contact Breadth of View Inc. in Indianapolis for youth program enrollment, volunteer opportunities, sponsorships, and community partnerships.",
+    "eyebrow": "Get in Touch",
+    "heading": "Contact Us",
+    "intro": "Whether you are a parent or guardian enrolling a young person, a volunteer looking to mentor, or a community partner interested in sponsoring an event, we would love to hear from you.",
+    "volunteerHeading": "Volunteer & Partnership Opportunities",
+    "volunteerItems": [
+      "Teaching artists, storytellers, and workshop facilitators",
+      "Youth mentors for Cardio Games & career-readiness sessions",
+      "Community Garden seasonal planting and harvest volunteers",
+      "Annual Thanksgiving Event meal prep, setup, and sponsor partners"
+    ]
+  },
+  "news": {
+    "seoTitle": "News & Updates",
+    "seoDescription": "News, community stories, and video collaborations from Breadth of View Inc. in Indianapolis.",
+    "eyebrow": "Stories & Media",
+    "heading": "Recent News",
+    "intro": "Stay up to date with Breadth of View Inc. announcements, youth media collaborations, and Indianapolis community highlights."
+  }
+}

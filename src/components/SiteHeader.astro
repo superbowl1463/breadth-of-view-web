@@ -1,0 +1,281 @@
+---
+import site from '../data/site.json';
+
+interface Props {
+  currentPath: string;
+}
+
+const { currentPath } = Astro.props;
+
+const navLinks = [
+  { label: 'Home', href: '/' },
+  { label: 'Programs', href: '/programs' },
+  { label: 'Events', href: '/events' },
+  { label: 'Values', href: '/values' },
+  { label: 'Fundraising', href: '/fundraising' },
+  { label: 'Contact', href: '/contact' },
+];
+
+const isCurrent = (href: string) => {
+  if (href === '/') return currentPath === '/';
+  return currentPath === href || currentPath.startsWith(`${href}/`);
+};
+---
+
+<header class="site-header" data-site-header>
+  <div class="container header-inner" data-header-inner>
+    <a class="site-logo" href="/">
+      <svg aria-hidden="true" viewBox="0 0 48 48" width="38" height="38" fill="none">
+        <rect width="48" height="48" rx="12" fill="#0f4c5c" />
+        <path d="M9 34c7-5 15-6 30-3" stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="3 3" />
+        <path d="M16 25c5-6 13-10 22-11-3 4-5 8-6 13-5-2-10-1-16-2Z" fill="#faf8f5" />
+        <path d="M13 22c4-2 8-1 11 1-4 1-8 1-11-1Z" fill="#f59e0b" />
+      </svg>
+      <span class="site-logo__text">
+        <strong>{site.organizationName}</strong>
+        <small>{site.location} &bull; 501(c)(3)</small>
+      </span>
+    </a>
+
+    <nav class="site-nav" aria-label="Primary">
+      <button
+        class="menu-button"
+        type="button"
+        popovertarget="site-menu"
+        popovertargetaction="toggle"
+        aria-controls="site-menu"
+      >
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <path d="M4 7h16M4 12h16M4 17h16" />
+        </svg>
+        <span>Menu</span>
+      </button>
+
+      <ul id="site-menu" class="site-menu" popover="auto" data-site-menu>
+        {navLinks.map((link) => (
+          <li>
+            <a
+              href={link.href}
+              aria-current={isCurrent(link.href) ? 'page' : undefined}
+            >
+              {link.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    background-color: var(--color-surface);
+    border-block-end: 1px solid var(--color-border);
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 50;
+  }
+
+  .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    min-block-size: 4.5rem;
+    padding-block: 0.6rem;
+  }
+
+  .header-inner > * {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+
+  .site-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    text-decoration: none;
+    color: var(--color-ink);
+  }
+
+  .site-logo__text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.2;
+  }
+
+  .site-logo__text strong {
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    color: var(--color-primary-dark);
+  }
+
+  .site-logo__text small {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--color-ink-muted);
+  }
+
+  .menu-button {
+    anchor-name: --menu-button;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-block-size: 44px;
+    padding-inline: 0.95rem;
+    border-radius: var(--radius-sm);
+    border: 2px solid var(--color-primary);
+    background-color: var(--color-surface);
+    color: var(--color-primary-dark);
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .menu-button:hover {
+    background-color: var(--color-primary-tint);
+  }
+
+  .site-menu {
+    list-style: none;
+    margin: 0;
+    padding: 0.75rem;
+    position: fixed;
+    inset: auto;
+    inset-block-start: 4.75rem;
+    inset-block-start: anchor(--menu-button bottom);
+    inset-inline-end: 1rem;
+    inline-size: min(82dvw, 20rem);
+    max-inline-size: calc(100dvw - 2rem);
+    block-size: fit-content;
+    max-block-size: calc(100dvh - 6rem);
+    margin-block-start: 0.5rem;
+    overflow: auto;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-md);
+  }
+
+  @supports not selector(:popover-open) {
+    .site-menu[popover]:not(.\:popover-open) {
+      display: none;
+    }
+  }
+
+  .site-menu a {
+    display: flex;
+    align-items: center;
+    min-block-size: 44px;
+    padding-inline: 0.85rem;
+    padding-block: 0.4rem;
+    border-radius: var(--radius-sm);
+    text-decoration: none;
+    font-weight: 600;
+    color: var(--color-ink);
+    border-block-end: 3px solid transparent;
+  }
+
+  .site-menu a:hover {
+    background-color: var(--color-surface-alt);
+    color: var(--color-primary-dark);
+  }
+
+  .site-menu a[aria-current='page'] {
+    color: var(--color-primary-dark);
+    font-weight: 700;
+    background-color: var(--color-primary-tint);
+    border-block-end-color: var(--color-accent);
+  }
+
+  .site-header.is-wide .menu-button {
+    display: none;
+  }
+
+  .site-header.is-wide .site-menu {
+    position: static;
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    inline-size: auto;
+    max-inline-size: none;
+    block-size: auto;
+    max-block-size: none;
+    overflow: visible;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .site-header.is-wide .site-menu::backdrop {
+    display: none;
+  }
+
+  .site-header.is-measuring * {
+    transition: none !important;
+  }
+
+  @media (forced-colors: active) {
+    .site-menu a[aria-current='page'] {
+      border-block-end-color: Highlight;
+    }
+  }
+</style>
+
+<script>
+  if (!Object.hasOwn(HTMLElement.prototype, 'popover')) {
+    import('@oddbird/popover-polyfill');
+  }
+
+  const header = document.querySelector('[data-site-header]');
+  const inner = document.querySelector('[data-header-inner]');
+  const menu = document.querySelector('[data-site-menu]');
+
+  if (header instanceof HTMLElement && inner instanceof HTMLElement && menu instanceof HTMLElement) {
+    let lastWidth = 0;
+
+    const syncLayout = () => {
+      const wasWide = header.classList.contains('is-wide');
+      const wasOpen = !wasWide && menu.matches(':popover-open');
+
+      header.classList.add('is-measuring', 'is-wide');
+      menu.removeAttribute('popover');
+
+      const wide = inner.scrollWidth <= inner.clientWidth;
+
+      if (wide) {
+        header.classList.add('is-wide');
+        menu.removeAttribute('popover');
+      } else {
+        header.classList.remove('is-wide');
+        menu.setAttribute('popover', 'auto');
+        if (wasOpen && typeof menu.showPopover === 'function') {
+          try {
+            menu.showPopover();
+          } catch {
+            // Ignore if popover cannot be reopened during layout shift
+          }
+        }
+      }
+
+      requestAnimationFrame(() => {
+        header.classList.remove('is-measuring');
+      });
+    };
+
+    syncLayout();
+
+    const observer = new ResizeObserver((entries) => {
+      const currentWidth = entries[0]?.contentRect.width ?? inner.clientWidth;
+      const isWide = header.classList.contains('is-wide');
+      if (isWide || currentWidth > lastWidth) {
+        syncLayout();
+      }
+      lastWidth = currentWidth;
+    });
+
+    observer.observe(header);
+    observer.observe(menu);
+  }
+</script>

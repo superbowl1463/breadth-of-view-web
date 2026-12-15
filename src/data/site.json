@@ -1,0 +1,39 @@
+{
+  "organizationName": "Breadth of View Inc.",
+  "shortName": "Breadth of View",
+  "domain": "breadthofview.net",
+  "nonprofitStatus": "501(c)(3) Nonprofit Organization",
+  "location": "Indianapolis, IN",
+  "president": "Riccardo Johnson",
+  "tagline": "Empowering Indianapolis youth through arts, mentorship, and professional development.",
+  "ein": "[UPDATE: IRS EIN XX-XXXXXXX]",
+  "contactEmail": "info@breadthofview.net",
+  "phone": "[UPDATE: (317) 000-0000]",
+  "mailingAddress": "[UPDATE: Mailing Address, Indianapolis, IN 462XX]",
+  "social": {
+    "instagramHandle": "@breadthofview_",
+    "instagramUrl": "https://www.instagram.com/breadthofview_/",
+    "facebookUrl": "",
+    "xUrl": "",
+    "youtubeUrl": "https://www.youtube.com/watch?v=XlUwl7WG82Q"
+  },
+  "donations": {
+    "headline": "Make a difference, support our nonprofit",
+    "subheadline": "Your contribution is appreciated.",
+    "paypalUrl": "",
+    "venmoUrl": "",
+    "taxDeductibleNote": "Breadth of View Inc. is a registered 501(c)(3) nonprofit organization in Indianapolis, Indiana. Contributions are tax-deductible to the extent permitted by law.",
+    "presetAmounts": [5, 15, 50, 100],
+    "defaultCustomPlaceholder": "50.00"
+  },
+  "newsletter": {
+    "heading": "Join Our Newsletter",
+    "description": "By clicking submit, you agree to share your email address with the site owner and Mailchimp to receive marketing, updates, and other emails from the site owner. Use the unsubscribe link in those emails to opt out at any time.",
+    "buttonLabel": "Join Our Newsletter",
+    "mailchimpActionUrl": ""
+  },
+  "contactForm": {
+    "endpointUrl": "",
+    "responseTimeNote": "Our team reviews messages from families, volunteers, and community partners within 2–3 business days."
+  }
+}

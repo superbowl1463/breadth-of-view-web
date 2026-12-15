@@ -1,0 +1,55 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import YouTubeEmbed from '../../components/YouTubeEmbed.astro';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('news');
+  return posts.map((post) => ({
+    params: { slug: post.id },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+---
+
+<BaseLayout title={post.data.title} description={post.data.summary}>
+  <section class="page-hero">
+    <div class="container stack stack--sm">
+      <p class="eyebrow">{post.data.category} &bull; {post.data.date}</p>
+      <h1>{post.data.title}</h1>
+      <p class="lead">Published by {post.data.author}</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <article class="card stack stack--lg news-detail">
+        <div class="prose">
+          <Content />
+        </div>
+
+        {post.data.youtubeUrl && (
+          <YouTubeEmbed
+            url={post.data.youtubeUrl}
+            title={post.data.youtubeTitle || post.data.title}
+            author={post.data.youtubeAuthor}
+          />
+        )}
+
+        <div class="btn-group">
+          <a class="btn btn--outline" href="/news">&larr; Back to Recent News</a>
+          <a class="btn btn--primary" href="/programs">Explore Programs</a>
+        </div>
+      </article>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .news-detail {
+    max-inline-size: 56rem;
+  }
+</style>

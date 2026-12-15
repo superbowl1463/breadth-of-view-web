@@ -1,0 +1,84 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import VideoPlayer from '../components/VideoPlayer.astro';
+import pages from '../data/pages.json';
+
+const values = (await getCollection('values')).sort((a, b) => a.data.order - b.data.order);
+const renderedValues = await Promise.all(
+  values.map(async (entry) => ({
+    entry,
+    rendered: await render(entry),
+  }))
+);
+---
+
+<BaseLayout title={pages.values.seoTitle} description={pages.values.seoDescription}>
+  <section class="page-hero">
+    <div class="container stack stack--sm">
+      <p class="eyebrow">{pages.values.eyebrow}</p>
+      <h1>{pages.values.heading}</h1>
+      <p class="lead">{pages.values.intro}</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container stack stack--lg">
+      {renderedValues.map(({ entry, rendered }) => {
+        const { Content } = rendered;
+        const hasVideo = Boolean(entry.data.video);
+        return (
+          <article id={entry.id} class="card value-article">
+            <div class={hasVideo ? 'grid-2 value-grid' : 'stack'}>
+              <div class="stack stack--sm">
+                <span class="badge badge--accent">Value 0{entry.data.order}</span>
+                <h2>{entry.data.title}</h2>
+                <blockquote class="value-quote">
+                  <p>{entry.data.statement}</p>
+                </blockquote>
+                <div class="prose">
+                  <Content />
+                </div>
+              </div>
+
+              {hasVideo && entry.data.video && (
+                <div>
+                  <VideoPlayer
+                    src={entry.data.video}
+                    poster={entry.data.videoPoster}
+                    width={entry.data.videoWidth}
+                    height={entry.data.videoHeight}
+                    orientation={entry.data.videoOrientation}
+                    title={`${entry.data.title} — Breadth of View Inc.`}
+                    credit={entry.data.videoCredit}
+                    transcriptSummary={entry.data.videoTranscriptSummary}
+                  />
+                </div>
+              )}
+            </div>
+          </article>
+        );
+      })}
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .value-article {
+    scroll-margin-block-start: 5.5rem;
+  }
+
+  .value-grid {
+    align-items: center;
+  }
+
+  .value-quote {
+    padding: 0.9rem 1.1rem;
+    border-inline-start: 4px solid var(--color-primary);
+    background-color: var(--color-primary-tint);
+    border-radius: var(--radius-sm);
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    color: var(--color-primary-dark);
+  }
+</style>

@@ -1,0 +1,199 @@
+---
+import site from '../data/site.json';
+---
+
+<section class="card" aria-labelledby="contact-form-heading">
+  <div class="stack stack--sm">
+    <h2 id="contact-form-heading">Send Us a Message</h2>
+    <p class="field-hint">{site.contactForm.responseTimeNote}</p>
+  </div>
+
+  <form
+    class="contact-form"
+    action={site.contactForm.endpointUrl || undefined}
+    method="POST"
+    novalidate
+    data-contact-form
+    data-endpoint-url={site.contactForm.endpointUrl}
+    data-contact-email={site.contactEmail}
+  >
+    <div class="field">
+      <label for="contact-name">
+        Full Name <span aria-hidden="true">*</span>
+      </label>
+      <input
+        class="input"
+        id="contact-name"
+        name="name"
+        type="text"
+        autocomplete="name"
+        required
+        data-error="contact-name-error"
+      />
+      <span id="contact-name-error" class="field-error" data-visible="false">
+        Please enter your name.
+      </span>
+    </div>
+
+    <div class="field">
+      <label for="contact-email">
+        Email Address <span aria-hidden="true">*</span>
+      </label>
+      <input
+        class="input"
+        id="contact-email"
+        name="email"
+        type="email"
+        inputmode="email"
+        autocomplete="email"
+        autocorrect="off"
+        autocapitalize="none"
+        spellcheck="false"
+        required
+        data-error="contact-email-error"
+      />
+      <span id="contact-email-error" class="field-error" data-visible="false">
+        Please enter a valid email address.
+      </span>
+    </div>
+
+    <div class="field">
+      <label for="contact-topic">How can we help?</label>
+      <select class="select" id="contact-topic" name="topic">
+        <option value="General Inquiry">General Inquiry</option>
+        <option value="Volunteer Opportunity">Volunteer Opportunity</option>
+        <option value="Youth Program Enrollment">Youth Program Enrollment</option>
+        <option value="Community Partnership / Sponsorship">Community Partnership / Sponsorship</option>
+        <option value="Donations & Fundraising">Donations &amp; Fundraising</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label for="contact-message">
+        Message <span aria-hidden="true">*</span>
+      </label>
+      <textarea
+        class="textarea"
+        id="contact-message"
+        name="message"
+        required
+        data-error="contact-message-error"
+      ></textarea>
+      <span id="contact-message-error" class="field-error" data-visible="false">
+        Please include a short message so we know how to help.
+      </span>
+    </div>
+
+    <div class="visually-hidden" aria-hidden="true">
+      <label for="contact-gotcha">Leave this field empty</label>
+      <input id="contact-gotcha" type="text" name="_gotcha" tabindex="-1" value="" autocomplete="off" />
+    </div>
+
+    <button type="submit" class="btn btn--primary" data-submit-btn>Send Message</button>
+
+    <div class="status-banner" role="status" aria-live="polite" hidden data-contact-status></div>
+  </form>
+</section>
+
+<style>
+  .contact-form {
+    margin-block-start: 1.25rem;
+  }
+</style>
+
+<script>
+  const form = document.querySelector('[data-contact-form]') as HTMLFormElement | null;
+  if (form) {
+    const fields = Array.from(
+      form.querySelectorAll('input[required], textarea[required], select[required]')
+    ) as Array<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>;
+    const statusBanner = form.querySelector('[data-contact-status]') as HTMLElement | null;
+    const submitBtn = form.querySelector('[data-submit-btn]') as HTMLButtonElement | null;
+
+    const validateField = (el: HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement) => {
+      const errorId = el.dataset.error;
+      const errorEl = errorId ? document.getElementById(errorId) : null;
+      const invalid = !el.validity.valid;
+      el.setAttribute('aria-invalid', invalid ? 'true' : 'false');
+      if (errorEl) {
+        errorEl.dataset.visible = invalid ? 'true' : 'false';
+      }
+      if (invalid && errorId) {
+        el.setAttribute('aria-describedby', errorId);
+      } else {
+        el.removeAttribute('aria-describedby');
+      }
+      return !invalid;
+    };
+
+    fields.forEach((el) => {
+      el.addEventListener('blur', () => validateField(el));
+      el.addEventListener('input', () => {
+        if (el.getAttribute('aria-invalid') === 'true') {
+          validateField(el);
+        }
+      });
+    });
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      let firstInvalid: (HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement) | null = null;
+      for (const el of fields) {
+        const ok = validateField(el);
+        if (!ok && !firstInvalid) {
+          firstInvalid = el;
+        }
+      }
+
+      if (firstInvalid) {
+        firstInvalid.focus();
+        return;
+      }
+
+      const endpoint = (form.dataset.endpointUrl || '').trim();
+      const contactEmail = form.dataset.contactEmail || 'info@breadthofview.net';
+
+      if (!endpoint) {
+        if (statusBanner) {
+          statusBanner.hidden = false;
+          statusBanner.dataset.tone = 'info';
+          statusBanner.innerHTML =
+            `Online form submission is awaiting endpoint configuration. Please email <a href="mailto:${contactEmail}">${contactEmail}</a> directly with your message.`;
+        }
+        return;
+      }
+
+      if (submitBtn) submitBtn.disabled = true;
+
+      try {
+        const response = await fetch(endpoint, {
+          method: 'POST',
+          body: new FormData(form),
+          headers: { Accept: 'application/json' },
+        });
+
+        if (response.ok) {
+          form.reset();
+          fields.forEach((el) => el.setAttribute('aria-invalid', 'false'));
+          if (statusBanner) {
+            statusBanner.hidden = false;
+            statusBanner.dataset.tone = 'success';
+            statusBanner.textContent = 'Thank you! Your message has been sent to Breadth of View Inc.';
+          }
+        } else {
+          throw new Error('Submission failed');
+        }
+      } catch {
+        if (statusBanner) {
+          statusBanner.hidden = false;
+          statusBanner.dataset.tone = 'error';
+          statusBanner.innerHTML =
+            `We could not send your message right now. Please email <a href="mailto:${contactEmail}">${contactEmail}</a> directly.`;
+        }
+      } finally {
+        if (submitBtn) submitBtn.disabled = false;
+      }
+    });
+  }
+</script>

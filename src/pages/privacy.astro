@@ -1,0 +1,36 @@
+---
+import { getEntry, render } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import site from '../data/site.json';
+
+const privacyEntry = await getEntry('legal', 'privacy');
+if (!privacyEntry) {
+  throw new Error('Missing src/content/legal/privacy.md');
+}
+const { Content } = await render(privacyEntry);
+---
+
+<BaseLayout title={privacyEntry.data.title} description={privacyEntry.data.summary}>
+  <section class="page-hero">
+    <div class="container stack stack--sm">
+      <p class="eyebrow">{site.organizationName} &bull; {site.nonprofitStatus}</p>
+      <h1>{privacyEntry.data.title}</h1>
+      <p class="lead">{privacyEntry.data.summary}</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <article class="card prose legal-doc">
+        <p class="muted"><strong>Last Updated:</strong> {privacyEntry.data.lastUpdated}</p>
+        <Content />
+      </article>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .legal-doc {
+    max-inline-size: 54rem;
+  }
+</style>

@@ -1,0 +1,110 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ContactForm from '../components/ContactForm.astro';
+import site from '../data/site.json';
+import pages from '../data/pages.json';
+---
+
+<BaseLayout title={pages.contact.seoTitle} description={pages.contact.seoDescription}>
+  <section class="page-hero">
+    <div class="container stack stack--sm">
+      <p class="eyebrow">{pages.contact.eyebrow}</p>
+      <h1>{pages.contact.heading}</h1>
+      <p class="lead">{pages.contact.intro}</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container grid-2 contact-layout">
+      <ContactForm />
+
+      <div class="stack">
+        <aside class="card stack stack--sm" aria-labelledby="org-details-heading">
+          <h2 id="org-details-heading">Organization Details</h2>
+          <p class="badge">{site.nonprofitStatus}</p>
+          <dl class="org-dl">
+            <div>
+              <dt>Legal Name</dt>
+              <dd>{site.organizationName}</dd>
+            </div>
+            <div>
+              <dt>President</dt>
+              <dd>{site.president}</dd>
+            </div>
+            <div>
+              <dt>Location</dt>
+              <dd>{site.location}</dd>
+            </div>
+            <div>
+              <dt>IRS EIN</dt>
+              <dd>{site.ein}</dd>
+            </div>
+            <div>
+              <dt>Email</dt>
+              <dd><a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a></dd>
+            </div>
+            <div>
+              <dt>Phone</dt>
+              <dd>{site.phone}</dd>
+            </div>
+            <div>
+              <dt>Mailing Address</dt>
+              <dd>{site.mailingAddress}</dd>
+            </div>
+          </dl>
+        </aside>
+
+        <aside class="card card--tinted stack stack--sm" aria-labelledby="volunteer-guide-heading">
+          <h2 id="volunteer-guide-heading">{pages.contact.volunteerHeading}</h2>
+          <ul class="volunteer-list">
+            {pages.contact.volunteerItems.map((item) => (
+              <li>{item}</li>
+            ))}
+          </ul>
+          <p class="field-hint">
+            Use the form on this page and select <strong>Volunteer Opportunity</strong> or
+            <strong> Community Partnership / Sponsorship</strong> so we can connect you with the right coordinator.
+          </p>
+        </aside>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .contact-layout {
+    align-items: start;
+  }
+
+  .org-dl {
+    display: grid;
+    gap: 0.75rem;
+    margin-block-start: 0.5rem;
+  }
+
+  .org-dl div {
+    display: grid;
+    grid-template-columns: 8.5rem 1fr;
+    gap: 0.5rem;
+    padding-block-end: 0.6rem;
+    border-block-end: 1px solid var(--color-border);
+  }
+
+  .org-dl div:last-child {
+    border-block-end: 0;
+    padding-block-end: 0;
+  }
+
+  .org-dl dt {
+    font-weight: 700;
+    color: var(--color-primary-dark);
+  }
+
+  .volunteer-list {
+    margin: 0;
+    padding-inline-start: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+  }
+</style>

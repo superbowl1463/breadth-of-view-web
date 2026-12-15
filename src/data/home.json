@@ -1,0 +1,66 @@
+{
+  "hero": {
+    "eyebrow": "Indianapolis 501(c)(3) Youth Arts & Professional Development",
+    "headline": "Where Indianapolis youth dream, create, and lead.",
+    "lead": "Breadth of View Inc. provides artistic and professional development for underprivileged youth and communities across Indianapolis through workshops, mentorship, wellness, and community outreach.",
+    "primaryCtaLabel": "Explore Programs",
+    "primaryCtaHref": "/programs",
+    "secondaryCtaLabel": "Support Our Mission",
+    "secondaryCtaHref": "/fundraising"
+  },
+  "introduction": {
+    "heading": "About Breadth of View Inc.",
+    "body": "Breadth of View is a 501(c)(3) nonprofit organization that provides professional and artistic development for underprivileged youth and communities within the Indianapolis area. Through workshops, mentorship, community arts projects, and career-readiness programming, we foster environments where youth can grow as artists, leaders, and change-makers."
+  },
+  "mission": {
+    "heading": "Mission Statement",
+    "body": "To empower urban youth and communities by providing pathways for artistic growth, professional skills, and collaborative expression, so that individuals can lead purposeful lives and enrich the cultural vitality of Indianapolis."
+  },
+  "vision": {
+    "heading": "Vision Statement",
+    "body": "We envision a city where every young person from an urban neighborhood has access to creative tools, mentorship, and professional opportunity. Contributing to communities that are inclusive, vibrant, and resilient. Through art and professional development, we see Indianapolis as a place where youth not only dream, but lead."
+  },
+  "impact": {
+    "heading": "Youth & Community Impact in Indianapolis",
+    "subtitle": "Rooted in neighborhood partnerships, creative expression, and consistent community care.",
+    "stats": [
+      {
+        "value": "1,000+",
+        "label": "Neighbors served over 4 years of Annual Thanksgiving outreach"
+      },
+      {
+        "value": "~200",
+        "label": "Community members fed at our 5th Annual Thanksgiving Event"
+      },
+      {
+        "value": "3",
+        "label": "Core programs in literacy, active mentorship, and garden wellness"
+      },
+      {
+        "value": "5",
+        "label": "Guiding values: Love, Truth, Freedom, Justice, and Peace"
+      }
+    ]
+  },
+  "featuredPrograms": {
+    "heading": "Youth & Community Programs",
+    "subtitle": "Hands-on programming designed to build confidence, literacy, physical wellness, and creative leadership.",
+    "ctaLabel": "View all programs"
+  },
+  "eventsHighlight": {
+    "eyebrow": "Annual Community Outreach",
+    "heading": "Annual Thanksgiving Event in Downtown Indianapolis",
+    "body": "Led by President Riccardo Johnson in partnership with Wheeler Mission, our Annual Thanksgiving Event brings volunteers, sponsors, and neighbors together to serve warm meals and build lasting community solidarity.",
+    "ctaLabel": "Explore Events & Volunteer"
+  },
+  "valuesPreview": {
+    "heading": "Our Core Values",
+    "subtitle": "Every workshop, mentorship session, and community gathering is anchored in five foundational commitments.",
+    "ctaLabel": "Explore our values"
+  },
+  "recentNews": {
+    "heading": "Recent News & Media",
+    "subtitle": "Updates, creative collaborations, and stories from Breadth of View Inc.",
+    "ctaLabel": "View all news"
+  }
+}
