@@ -477,12 +477,14 @@ content:
             type: string
           - name: primaryCtaHref
             label: Primary Button Link
+            description: "Root-relative path (e.g. /programs). The site base path is applied automatically."
             type: string
           - name: secondaryCtaLabel
             label: Secondary Button Label
             type: string
           - name: secondaryCtaHref
             label: Secondary Button Link
+            description: "Root-relative path (e.g. /fundraising). The site base path is applied automatically."
             type: string
       - name: introduction
         label: Introduction Section

@@ -5,6 +5,7 @@ import YouTubeEmbed from '../components/YouTubeEmbed.astro';
 import NewsletterForm from '../components/NewsletterForm.astro';
 import site from '../data/site.json';
 import home from '../data/home.json';
+import { withBase } from '../utils/paths';
 
 const programs = (await getCollection('programs')).sort((a, b) => a.data.order - b.data.order);
 const values = (await getCollection('values')).sort((a, b) => a.data.order - b.data.order);
@@ -20,8 +21,8 @@ const featuredNews = newsPosts[0];
         <h1>{home.hero.headline}</h1>
         <p class="lead">{home.hero.lead}</p>
         <div class="btn-group">
-          <a class="btn btn--primary" href={home.hero.primaryCtaHref}>{home.hero.primaryCtaLabel}</a>
-          <a class="btn btn--outline-light" href={home.hero.secondaryCtaHref}>{home.hero.secondaryCtaLabel}</a>
+          <a class="btn btn--primary" href={withBase(home.hero.primaryCtaHref)}>{home.hero.primaryCtaLabel}</a>
+          <a class="btn btn--outline-light" href={withBase(home.hero.secondaryCtaHref)}>{home.hero.secondaryCtaLabel}</a>
         </div>
       </div>
 
@@ -88,7 +89,7 @@ const featuredNews = newsPosts[0];
           <h2 id="programs-preview-heading">{home.featuredPrograms.heading}</h2>
           <p class="muted">{home.featuredPrograms.subtitle}</p>
         </div>
-        <a class="btn btn--outline" href="/programs">{home.featuredPrograms.ctaLabel}</a>
+        <a class="btn btn--outline" href={withBase('/programs')}>{home.featuredPrograms.ctaLabel}</a>
       </div>
 
       <div class="grid-3">
@@ -98,7 +99,7 @@ const featuredNews = newsPosts[0];
             <h3>{program.data.title}</h3>
             <p>{program.data.howItWorks}</p>
             <p class="program-link">
-              <a href={`/programs#${program.id}`}>Explore {program.data.title}</a>
+              <a href={withBase(`/programs#${program.id}`)}>Explore {program.data.title}</a>
             </p>
           </article>
         ))}
@@ -114,8 +115,8 @@ const featuredNews = newsPosts[0];
         <p class="lead">{home.eventsHighlight.body}</p>
       </div>
       <div class="btn-group">
-        <a class="btn btn--primary" href="/events">{home.eventsHighlight.ctaLabel}</a>
-        <a class="btn btn--outline-light" href="/contact">Volunteer With Us</a>
+        <a class="btn btn--primary" href={withBase('/events')}>{home.eventsHighlight.ctaLabel}</a>
+        <a class="btn btn--outline-light" href={withBase('/contact')}>Volunteer With Us</a>
       </div>
     </div>
   </section>
@@ -127,12 +128,12 @@ const featuredNews = newsPosts[0];
           <h2 id="values-preview-heading">{home.valuesPreview.heading}</h2>
           <p class="muted">{home.valuesPreview.subtitle}</p>
         </div>
-        <a class="btn btn--outline" href="/values">{home.valuesPreview.ctaLabel}</a>
+        <a class="btn btn--outline" href={withBase('/values')}>{home.valuesPreview.ctaLabel}</a>
       </div>
 
       <div class="values-strip">
         {values.map((val) => (
-          <a class="card value-chip" href={`/values#${val.id}`}>
+          <a class="card value-chip" href={withBase(`/values#${val.id}`)}>
             <span class="badge badge--accent">0{val.data.order}</span>
             <h3>{val.data.title}</h3>
             <p>{val.data.statement}</p>
@@ -150,7 +151,7 @@ const featuredNews = newsPosts[0];
             <h2 id="news-heading">{home.recentNews.heading}</h2>
             <p class="muted">{home.recentNews.subtitle}</p>
           </div>
-          <a class="btn btn--outline" href="/news">{home.recentNews.ctaLabel}</a>
+          <a class="btn btn--outline" href={withBase('/news')}>{home.recentNews.ctaLabel}</a>
         </div>
 
         <article class="card grid-2 news-feature">
@@ -162,7 +163,7 @@ const featuredNews = newsPosts[0];
             <h3>{featuredNews.data.title}</h3>
             <p>{featuredNews.data.summary}</p>
             <div class="btn-group">
-              <a class="btn btn--secondary" href={`/news/${featuredNews.id}`}>Read Full Post</a>
+              <a class="btn btn--secondary" href={withBase(`/news/${featuredNews.id}`)}>Read Full Post</a>
             </div>
           </div>
           {featuredNews.data.youtubeUrl && (

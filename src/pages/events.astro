@@ -3,6 +3,7 @@ import { getCollection, render } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import VideoPlayer from '../components/VideoPlayer.astro';
 import pages from '../data/pages.json';
+import { withBase } from '../utils/paths';
 
 const allEvents = await getCollection('events');
 const featuredEvent = allEvents.find((e) => e.id === 'annual-thanksgiving-event') || allEvents[0];
@@ -51,8 +52,8 @@ const featuredRendered = featuredEvent ? await render(featuredEvent) : null;
             )}
 
             <div class="btn-group">
-              <a class="btn btn--primary" href="/contact">Volunteer or Sponsor</a>
-              <a class="btn btn--outline" href="/fundraising">Donate to Meal Outreach</a>
+              <a class="btn btn--primary" href={withBase('/contact')}>Volunteer or Sponsor</a>
+              <a class="btn btn--outline" href={withBase('/fundraising')}>Donate to Meal Outreach</a>
             </div>
           </div>
 
@@ -92,7 +93,7 @@ const featuredRendered = featuredEvent ? await render(featuredEvent) : null;
             {event.data.impactSummary && <p>{event.data.impactSummary}</p>}
             {event.data.volunteerInfo && <p class="field-hint">{event.data.volunteerInfo}</p>}
             <p class="event-cta">
-              <a class="btn btn--secondary" href="/contact">Sign Up to Volunteer</a>
+              <a class="btn btn--secondary" href={withBase('/contact')}>Sign Up to Volunteer</a>
             </p>
           </article>
         ))}

@@ -3,6 +3,7 @@ import { getCollection, render } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import VideoPlayer from '../components/VideoPlayer.astro';
 import pages from '../data/pages.json';
+import { withBase } from '../utils/paths';
 
 const programs = (await getCollection('programs')).sort((a, b) => a.data.order - b.data.order);
 const renderedPrograms = await Promise.all(
@@ -72,8 +73,8 @@ const renderedPrograms = await Promise.all(
                 </dl>
 
                 <div class="btn-group">
-                  <a class="btn btn--primary" href="/contact">Participate or Volunteer</a>
-                  <a class="btn btn--outline" href="/fundraising">Sponsor This Program</a>
+                  <a class="btn btn--primary" href={withBase('/contact')}>Participate or Volunteer</a>
+                  <a class="btn btn--outline" href={withBase('/fundraising')}>Sponsor This Program</a>
                 </div>
               </div>
 

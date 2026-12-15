@@ -1,4 +1,6 @@
 ---
+import { withBase } from '../utils/paths';
+
 interface Props {
   src: string;
   poster?: string;
@@ -20,6 +22,9 @@ const {
   credit,
   transcriptSummary,
 } = Astro.props;
+
+const resolvedSrc = withBase(src);
+const resolvedPoster = poster ? withBase(poster) : undefined;
 ---
 
 <figure class="video-figure" data-orientation={orientation}>
@@ -30,13 +35,13 @@ const {
       preload="metadata"
       width={width}
       height={height}
-      poster={poster}
+      poster={resolvedPoster}
       aria-label={title}
     >
-      <source src={src} type="video/mp4" />
+      <source src={resolvedSrc} type="video/mp4" />
       <p>
         Your browser does not support HTML5 video playback. You can
-        <a href={src} download>download the MP4 video</a> instead.
+        <a href={resolvedSrc} download>download the MP4 video</a> instead.
       </p>
     </video>
   </div>

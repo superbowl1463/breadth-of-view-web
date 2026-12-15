@@ -1,5 +1,6 @@
 ---
 import site from '../data/site.json';
+import { withBase } from '../utils/paths';
 
 const year = new Date().getFullYear();
 
@@ -44,14 +45,14 @@ const socialLinks = [
     <nav class="stack stack--sm" aria-label="Footer navigation">
       <h2 class="footer-heading">Explore</h2>
       <ul class="footer-list">
-        <li><a href="/">Home</a></li>
-        <li><a href="/programs">Programs</a></li>
-        <li><a href="/events">Events</a></li>
-        <li><a href="/values">Values</a></li>
-        <li><a href="/fundraising">Fundraising &amp; Donations</a></li>
-        <li><a href="/news">Recent News</a></li>
-        <li><a href="/contact">Contact Us</a></li>
-        <li><a href="/privacy">Privacy Policy</a></li>
+        <li><a href={withBase('/')}>Home</a></li>
+        <li><a href={withBase('/programs')}>Programs</a></li>
+        <li><a href={withBase('/events')}>Events</a></li>
+        <li><a href={withBase('/values')}>Values</a></li>
+        <li><a href={withBase('/fundraising')}>Fundraising &amp; Donations</a></li>
+        <li><a href={withBase('/news')}>Recent News</a></li>
+        <li><a href={withBase('/contact')}>Contact Us</a></li>
+        <li><a href={withBase('/privacy')}>Privacy Policy</a></li>
       </ul>
     </nav>
 
@@ -68,14 +69,14 @@ const socialLinks = [
         ))}
       </ul>
       <div class="footer-cta">
-        <a class="btn btn--primary" href="/fundraising">Make a Difference</a>
+        <a class="btn btn--primary" href={withBase('/fundraising')}>Make a Difference</a>
       </div>
     </section>
   </div>
 
   <div class="container footer-bottom">
     <p>&copy; {year} {site.organizationName}. All rights reserved. {site.nonprofitStatus} &bull; {site.location}.</p>
-    <p><a href="/privacy">Privacy Policy</a></p>
+    <p><a href={withBase('/privacy')}>Privacy Policy</a></p>
   </div>
 </footer>
 

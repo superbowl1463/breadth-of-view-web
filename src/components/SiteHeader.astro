@@ -1,5 +1,6 @@
 ---
 import site from '../data/site.json';
+import { withBase } from '../utils/paths';
 
 interface Props {
   currentPath: string;
@@ -8,23 +9,28 @@ interface Props {
 const { currentPath } = Astro.props;
 
 const navLinks = [
-  { label: 'Home', href: '/' },
-  { label: 'Programs', href: '/programs' },
-  { label: 'Events', href: '/events' },
-  { label: 'Values', href: '/values' },
-  { label: 'Fundraising', href: '/fundraising' },
-  { label: 'Contact', href: '/contact' },
+  { label: 'Home', href: withBase('/') },
+  { label: 'Programs', href: withBase('/programs') },
+  { label: 'Events', href: withBase('/events') },
+  { label: 'Values', href: withBase('/values') },
+  { label: 'Fundraising', href: withBase('/fundraising') },
+  { label: 'Contact', href: withBase('/contact') },
 ];
 
+const normalizePath = (p: string) => p.replace(/\/+$/, '') || '/';
+const homePath = normalizePath(withBase('/'));
+
 const isCurrent = (href: string) => {
-  if (href === '/') return currentPath === '/';
-  return currentPath === href || currentPath.startsWith(`${href}/`);
+  const current = normalizePath(currentPath);
+  const target = normalizePath(href);
+  if (target === homePath) return current === homePath;
+  return current === target || current.startsWith(`${target}/`);
 };
 ---
 
 <header class="site-header" data-site-header>
   <div class="container header-inner" data-header-inner>
-    <a class="site-logo" href="/">
+    <a class="site-logo" href={withBase('/')}>
       <svg aria-hidden="true" viewBox="0 0 48 48" width="38" height="38" fill="none">
         <rect width="48" height="48" rx="12" fill="#0f4c5c" />
         <path d="M9 34c7-5 15-6 30-3" stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="3 3" />

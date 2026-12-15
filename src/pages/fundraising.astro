@@ -3,6 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import DonationWidget from '../components/DonationWidget.astro';
 import NewsletterForm from '../components/NewsletterForm.astro';
 import pages from '../data/pages.json';
+import { withBase } from '../utils/paths';
 ---
 
 <BaseLayout title={pages.fundraising.seoTitle} description={pages.fundraising.seoDescription}>
@@ -43,7 +44,7 @@ import pages from '../data/pages.json';
             <li>Annual Thanksgiving Event meal &amp; volunteer sponsorships</li>
           </ul>
           <div class="btn-group">
-            <a class="btn btn--outline" href="/contact">Discuss a Sponsorship</a>
+            <a class="btn btn--outline" href={withBase('/contact')}>Discuss a Sponsorship</a>
           </div>
         </aside>
       </div>

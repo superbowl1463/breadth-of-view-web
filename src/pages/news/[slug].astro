@@ -2,6 +2,7 @@
 import { getCollection, render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import YouTubeEmbed from '../../components/YouTubeEmbed.astro';
+import { withBase } from '../../utils/paths';
 
 export async function getStaticPaths() {
   const posts = await getCollection('news');
@@ -40,8 +41,8 @@ const { Content } = await render(post);
         )}
 
         <div class="btn-group">
-          <a class="btn btn--outline" href="/news">&larr; Back to Recent News</a>
-          <a class="btn btn--primary" href="/programs">Explore Programs</a>
+          <a class="btn btn--outline" href={withBase('/news')}>&larr; Back to Recent News</a>
+          <a class="btn btn--primary" href={withBase('/programs')}>Explore Programs</a>
         </div>
       </article>
     </div>

@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { withBase } from '../utils/paths';
 ---
 
 <BaseLayout title="Page Not Found" description="The page you requested could not be found.">
@@ -16,10 +17,10 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       <div class="card stack">
         <h2>Where would you like to go next?</h2>
         <div class="btn-group">
-          <a class="btn btn--primary" href="/">Return Home</a>
-          <a class="btn btn--outline" href="/programs">Explore Programs</a>
-          <a class="btn btn--outline" href="/events">View Events</a>
-          <a class="btn btn--outline" href="/contact">Contact Us</a>
+          <a class="btn btn--primary" href={withBase('/')}>Return Home</a>
+          <a class="btn btn--outline" href={withBase('/programs')}>Explore Programs</a>
+          <a class="btn btn--outline" href={withBase('/events')}>View Events</a>
+          <a class="btn btn--outline" href={withBase('/contact')}>Contact Us</a>
         </div>
       </div>
     </div>
