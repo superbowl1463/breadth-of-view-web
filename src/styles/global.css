@@ -2,22 +2,33 @@
 
 @layer theme {
   :root {
-    --color-primary: #0f4c5c;
-    --color-primary-dark: #0a3642;
-    --color-primary-tint: #e4f0f3;
-    --color-accent: #b45309;
-    --color-accent-hover: #92400e;
-    --color-accent-soft: #fef3c7;
-    --color-secondary: #1f6f54;
-    --color-secondary-tint: #e6f2ed;
+    color-scheme: light;
+    accent-color: #1d5296;
 
-    --color-bg: #faf8f5;
+    --color-primary: #1d5296;
+    --color-primary-dark: #102a49;
+    --color-primary-tint: #e6f2fa;
+    --color-sky: #82cff1;
+    --color-sky-hover: #a5ddf7;
+    --color-sky-soft: #cbeafb;
+
+    --color-accent: #1e6b24;
+    --color-accent-hover: #16521b;
+    --color-accent-bright: #4f9223;
+    --color-accent-soft: #e4f3e2;
+    --color-accent-ink: #134918;
+
+    --color-secondary: #1d5296;
+    --color-secondary-tint: #efede7;
+    --color-secondary-ink: #342f29;
+
+    --color-bg: #f6f8fa;
     --color-surface: #ffffff;
-    --color-surface-alt: #f2eee8;
-    --color-ink: #1a232a;
-    --color-ink-muted: #465460;
-    --color-border: #cfd6dc;
-    --color-input-border: #687580;
+    --color-surface-alt: #edf2f5;
+    --color-ink: #111820;
+    --color-ink-muted: #46535f;
+    --color-border: #ccd7e0;
+    --color-input-border: #5c6b77;
     --color-error: #b91c1c;
     --color-error-bg: #fef2f2;
     --color-success: #166534;
@@ -31,8 +42,8 @@
     --radius-lg: 1.25rem;
     --radius-pill: 9999px;
 
-    --shadow-sm: 0 1px 3px rgb(15 76 92 / 0.08);
-    --shadow-md: 0 10px 30px -12px rgb(15 76 92 / 0.16);
+    --shadow-sm: 0 1px 3px rgb(16 42 73 / 0.08);
+    --shadow-md: 0 12px 30px -12px rgb(16 42 73 / 0.18);
 
     --container-max: 72rem;
     --gutter: clamp(1rem, 3vw, 2rem);
@@ -121,8 +132,13 @@
   }
 
   :where(a:any-link, button, input, select, textarea, summary, [tabindex]):focus-visible {
-    outline: 3px solid var(--color-accent);
+    outline: 3px solid var(--color-primary);
     outline-offset: 3px;
+  }
+
+  :where(.page-hero, .section--teal, .site-footer)
+    :where(a:any-link, button, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline-color: var(--color-sky);
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -153,7 +169,7 @@
   }
 
   .section--teal {
-    background-color: var(--color-primary);
+    background: linear-gradient(135deg, #174680 0%, var(--color-primary-dark) 100%);
     color: var(--color-surface);
   }
 
@@ -194,9 +210,12 @@
   }
 
   .page-hero {
-    background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
+    background:
+      radial-gradient(circle at 84% 18%, rgb(130 207 241 / 0.22), transparent 52%),
+      linear-gradient(135deg, var(--color-primary-dark) 0%, #174680 58%, var(--color-primary) 100%);
     color: var(--color-surface);
     padding-block: clamp(2.5rem, 5vw, 4rem);
+    border-block-end: 4px solid var(--color-accent-bright);
   }
 
   .page-hero :where(h1, p) {
@@ -227,14 +246,14 @@
     gap: 0.45rem;
     font-size: 0.875rem;
     font-weight: 700;
-    letter-spacing: 0.04em;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--color-accent);
   }
 
   .page-hero .eyebrow,
   .section--teal .eyebrow {
-    color: var(--color-accent-soft);
+    color: var(--color-sky-soft);
   }
 
   .lead {
@@ -268,19 +287,19 @@
     font-weight: 700;
     background-color: var(--color-primary-tint);
     color: var(--color-primary-dark);
-    border: 1px solid rgb(15 76 92 / 0.2);
+    border: 1px solid rgb(29 82 150 / 0.22);
   }
 
   .badge--accent {
     background-color: var(--color-accent-soft);
-    color: #78350f;
-    border-color: rgb(180 83 9 / 0.25);
+    color: var(--color-accent-ink);
+    border-color: rgb(30 107 36 / 0.25);
   }
 
   .badge--sage {
     background-color: var(--color-secondary-tint);
-    color: #14533d;
-    border-color: rgb(31 111 84 / 0.25);
+    color: var(--color-secondary-ink);
+    border-color: rgb(88 82 73 / 0.26);
   }
 
   .btn-group {
@@ -316,6 +335,16 @@
     color: var(--color-surface);
   }
 
+  :where(.page-hero, .section--teal, .site-footer) .btn--primary {
+    background-color: var(--color-sky);
+    color: var(--color-ink);
+  }
+
+  :where(.page-hero, .section--teal, .site-footer) .btn--primary:hover:not(:disabled) {
+    background-color: var(--color-sky-hover);
+    color: var(--color-ink);
+  }
+
   .btn--secondary {
     background-color: var(--color-primary);
     color: var(--color-surface);
@@ -346,6 +375,14 @@
   .btn--outline-light:hover:not(:disabled) {
     background-color: rgb(255 255 255 / 0.14);
     color: var(--color-surface);
+  }
+
+  @media (forced-colors: active) {
+    .btn--primary,
+    .btn--secondary,
+    .btn--outline-light {
+      border-color: ButtonText;
+    }
   }
 
   .prose {

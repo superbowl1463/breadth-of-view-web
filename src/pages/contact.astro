@@ -3,6 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import ContactForm from '../components/ContactForm.astro';
 import site from '../data/site.json';
 import pages from '../data/pages.json';
+import { withBase } from '../utils/paths';
 ---
 
 <BaseLayout title={pages.contact.seoTitle} description={pages.contact.seoDescription}>
@@ -20,8 +21,21 @@ import pages from '../data/pages.json';
 
       <div class="stack">
         <aside class="card stack stack--sm" aria-labelledby="org-details-heading">
-          <h2 id="org-details-heading">Organization Details</h2>
-          <p class="badge">{site.nonprofitStatus}</p>
+          <div class="org-card-header">
+            <img
+              src={withBase('/media/images/breadth-of-view-logo.png')}
+              alt=""
+              width="56"
+              height="56"
+              loading="lazy"
+              decoding="async"
+              class="org-card-header__logo"
+            />
+            <div class="stack stack--sm">
+              <h2 id="org-details-heading">Organization Details</h2>
+              <p class="badge">{site.nonprofitStatus}</p>
+            </div>
+          </div>
           <dl class="org-dl">
             <div>
               <dt>Legal Name</dt>
@@ -74,6 +88,19 @@ import pages from '../data/pages.json';
 <style>
   .contact-layout {
     align-items: start;
+  }
+
+  .org-card-header {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+  }
+
+  .org-card-header__logo {
+    inline-size: 56px;
+    block-size: 56px;
+    object-fit: contain;
+    flex-shrink: 0;
   }
 
   .org-dl {

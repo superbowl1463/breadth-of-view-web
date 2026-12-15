@@ -17,6 +17,7 @@ interface Props {
 
 const { title, description = site.tagline } = Astro.props;
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site).toString();
+const logoUrl = new URL(withBase('/media/images/breadth-of-view-logo.png'), Astro.site).toString();
 const fullTitle = title === site.organizationName ? title : `${title} | ${site.organizationName}`;
 ---
 
@@ -27,13 +28,17 @@ const fullTitle = title === site.organizationName ? title : `${title} | ${site.o
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
+    <meta name="theme-color" content="#102a49" />
     <link rel="canonical" href={canonicalUrl} />
     <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
+    <link rel="apple-touch-icon" href={withBase('/media/images/breadth-of-view-logo.png')} />
     <meta property="og:type" content="website" />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:site_name" content={site.organizationName} />
+    <meta property="og:image" content={logoUrl} />
+    <meta property="og:image:alt" content={`${site.organizationName} logo`} />
   </head>
   <body>
     <a href="#main-content" class="skip-link visually-hidden">Skip to main content</a>

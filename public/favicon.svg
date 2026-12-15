@@ -1,6 +1,25 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <rect width="64" height="64" rx="16" fill="#0f4c5c"/>
-  <path d="M14 44c8-6 18-8 36-4" stroke="#f59e0b" stroke-width="3" stroke-linecap="round" stroke-dasharray="4 4"/>
-  <path d="M22 33c6-8 16-13 28-14-4 5-7 10-8 16-6-2-13-1-20-2Z" fill="#faf8f5"/>
-  <path d="M18 29c5-2 10-1 14 2-5 1-10 1-14-2Z" fill="#f59e0b"/>
+  <defs>
+    <linearGradient id="bov-sky" x1="32" y1="9" x2="32" y2="48" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#6cbeec"/>
+      <stop offset="100%" stop-color="#ddf1fb"/>
+    </linearGradient>
+    <clipPath id="bov-ring-clip">
+      <circle cx="32" cy="30" r="21"/>
+    </clipPath>
+  </defs>
+  <rect x="1" y="1" width="62" height="62" rx="14" fill="#ffffff" stroke="#ccd7e0" stroke-width="2"/>
+  <g clip-path="url(#bov-ring-clip)">
+    <rect x="11" y="9" width="42" height="42" fill="url(#bov-sky)"/>
+    <rect x="16" y="23" width="7" height="19" fill="#585249"/>
+    <rect x="24" y="28" width="5" height="14" fill="#4a5562"/>
+    <path d="M30 42V22l2.5-6 2.5 6v20h-5Z" fill="#4a5562"/>
+    <rect x="37" y="25" width="9" height="17" fill="#585249"/>
+    <path d="M10 38c6-4 13-3 18 1 6-5 15-4 25 0v14H10V38Z" fill="#1e6b24"/>
+    <path d="M11 40c5-3 10-2 14 1 7-4 15-3 26 1v10H11V40Z" fill="#4f9223" opacity="0.85"/>
+  </g>
+  <circle cx="32" cy="30" r="21" stroke="#111820" stroke-width="3.5"/>
+  <path d="M12 53c7-4 12-10 15-16h7c-2 7-7 13-14 18l-8-2Z" fill="#1d5296"/>
+  <path d="M12 53c7-4 12-10 15-16" stroke="#ffffff" stroke-width="1.5" stroke-linecap="round"/>
+  <path d="M20 55c7-5 12-11 14-18" stroke="#ffffff" stroke-width="1.5" stroke-linecap="round"/>
 </svg>
